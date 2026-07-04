@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard // AI-Powered URL Threat Intelligence & Vulnerability Registry</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet.js Map Stylesheets -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">📡</div>
+                <div class="logo-text">
+                    <h1>PHISH<span>GUARD</span></h1>
+                    <span class="logo-sub">AI URL Threat Intelligence & Vulnerability Registry</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-icon" id="btn-toggle-settings" title="Scan Settings / API Keys">
+                    <span class="icon">⚙️</span>
+                    <span class="label">Settings</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="app-content">
+            
+            <!-- Scan Controls -->
+            <section class="section-scan-controls">
+                <div class="card scan-card">
+                    <div class="scan-input-group">
+                        <input type="text" id="scan-url-input" placeholder="Enter target URL or domain (e.g., http://secure-login-netf1ix.xyz/billing/verify or google.com)" value="">
+                        <button class="btn btn-primary" id="btn-start-scan">
+                            <span class="btn-text">Analyze Threat Profile</span>
+                            <span class="spinner" id="scan-spinner"></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Layout -->
+            <div class="dashboard-grid">
+                
+                <!-- Left Dashboard Column -->
+                <div class="grid-left">
+                    
+                    <!-- Risk Gauge Panel -->
+                    <div class="card panel-risk-gauge">
+                        <h3>Domain Threat Level</h3>
+                        <div class="gauge-container">
+                            <!-- Visual Ring Gauge -->
+                            <svg class="gauge-ring" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                                <circle class="gauge-fill" id="gauge-fill-ring" cx="60" cy="60" r="50"></circle>
+                            </svg>
+                            <div class="gauge-text">
+                                <span id="risk-score-lbl">0</span>
+                                <small>Risk Score</small>
+                            </div>
+                        </div>
+                        <div class="risk-badge-wrapper">
+                            <span class="risk-badge badge-safe" id="risk-level-badge">Awaiting Scan</span>
+                        </div>
+                        <div class="server-status-info">
+                            <div class="info-row">
+                                <span>Resolved IP:</span>
+                                <strong id="lbl-domain-ip">N/A</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Host Country:</span>
+                                <strong id="lbl-domain-country">N/A</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scan History Panel -->
+                    <div class="card panel-history">
+                        <h3>Scan History</h3>
+                        <div class="history-list" id="history-container">
+                            <div class="history-empty">No scan records.</div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm btn-block" id="btn-clear-history">Clear History</button>
+                    </div>
+
+                    <!-- Vulnerability History Panel -->
+                    <div class="card panel-vulnerabilities">
+                        <h3>Vulnerability Registry</h3>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">Historical log of security vulnerabilities, expired certificates, and malicious heuristics blocked.</p>
+                        <div class="vuln-table-wrapper" style="max-height: 200px; overflow-y: auto;">
+                            <table class="vuln-table" style="width: 100%; border-collapse: collapse; font-size: 0.75rem; text-align: left;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+                                        <th style="padding: 6px 4px;">Domain</th>
+                                        <th style="padding: 6px 4px; text-align: center;">Risk</th>
+                                        <th style="padding: 6px 4px;">Vulnerability Summary</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vuln-history-rows">
+                                    <tr id="vuln-empty-row"><td colspan="3" style="text-align: center; color: var(--text-muted); padding: 12px 0;">No vulnerabilities recorded.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button class="btn btn-secondary btn-xs btn-block" id="btn-clear-vulns" style="margin-top: 10px;">Clear Vulnerability Log</button>
+                    </div>
+                </div>
+
+                <!-- Right Dashboard Column -->
+                <div class="grid-right">
+                    
+                    <!-- Console Timeline Logs -->
+                    <div class="card panel-console">
+                        <div class="console-header">
+                            <h3>Real-time Scan Sequence</h3>
+                            <span class="console-status" id="console-status-text">Idle</span>
+                        </div>
+                        <div class="console-output" id="console-logs">
+                            <div class="log-line text-muted">> Ready to ingest URL for scanning...</div>
+                        </div>
+                    </div>
+
+                    <!-- Threat Summary Banner -->
+                    <div class="card panel-summary-verdict" id="panel-verdict" style="display: none;">
+                        <div class="verdict-banner">
+                            <div class="verdict-icon" id="verdict-icon-symbol">🛡️</div>
+                            <div class="verdict-details">
+                                <h3 id="verdict-title">Domain Clean</h3>
+                                <p id="verdict-explanation">No suspicious patterns detected.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analysis Accordions -->
+                    <div class="analysis-accordions" id="analysis-results-section" style="display: none;">
+                        
+                        <!-- AI Heuristics Detail -->
+                        <div class="card accordion-card active" data-accordion="ai">
+                            <button class="accordion-trigger">
+                                <span class="card-icon">🧠</span>
+                                <h4>AI Lexical & Rule Analysis</h4>
+                                <span class="chevron">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="description">Heuristic audit checking domain patterns, subdomains abuse, and keyword typosquatting.</p>
+                                <ul class="threat-flags" id="ai-flags-list">
+                                    <li class="flag-safe">Clean domain structural footprint.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- WHOIS Record Detail -->
+                        <div class="card accordion-card" data-accordion="whois">
+                            <button class="accordion-trigger">
+                                <span class="card-icon">🏢</span>
+                                <h4>WHOIS Registration Details</h4>
+                                <span class="chevron">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="whois-summary-grid">
+                                    <div class="grid-cell">
+                                        <span>Registrar</span>
+                                        <strong id="lbl-whois-registrar">-</strong>
+                                    </div>
+                                    <div class="grid-cell">
+                                        <span>Created Date</span>
+                                        <strong id="lbl-whois-created">-</strong>
+                                    </div>
+                                    <div class="grid-cell">
+                                        <span>Domain Age</span>
+                                        <strong id="lbl-whois-age">-</strong>
+                                    </div>
+                                    <div class="grid-cell">
+                                        <span>Expiry Date</span>
+                                        <strong id="lbl-whois-expiry">-</strong>
+                                    </div>
+                                </div>
+                                <div class="raw-toggle-header">
+                                    <span>Raw Registry Records</span>
+                                    <button class="btn btn-secondary btn-xs" id="btn-toggle-raw-whois">View Raw Output</button>
+                                </div>
+                                <pre class="raw-output" id="raw-whois-text" style="display: none;"></pre>
+                            </div>
+                        </div>
+
+                        <!-- SSL Cert Detail -->
+                        <div class="card accordion-card" data-accordion="ssl">
+                            <button class="accordion-trigger">
+                                <span class="card-icon">🔑</span>
+                                <h4>SSL Handshake & Certificate Check</h4>
+                                <span class="chevron">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="ssl-audit-info">
+                                    <div class="audit-status" id="ssl-status-indicator">
+                                        <span class="status-marker success"></span>
+                                        <span class="status-lbl">Valid SSL Certificate</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span>Certificate Authority (CA) / Issuer:</span>
+                                        <strong id="lbl-ssl-issuer">-</strong>
+                                    </div>
+                                    <div class="info-row">
+                                        <span>Subject Common Name (CN):</span>
+                                        <strong id="lbl-ssl-subject">-</strong>
+                                    </div>
+                                    <div class="info-row">
+                                        <span>Certificate Valid Until:</span>
+                                        <strong id="lbl-ssl-expiry">-</strong>
+                                    </div>
+                                    <div class="info-row">
+                                        <span>Time Remaining:</span>
+                                        <strong id="lbl-ssl-remaining">-</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VirusTotal Detail -->
+                        <div class="card accordion-card" data-accordion="vt">
+                            <button class="accordion-trigger">
+                                <span class="card-icon">🔬</span>
+                                <h4>VirusTotal Reputation Check</h4>
+                                <span class="chevron">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="vt-stat-blocks">
+                                    <div class="vt-block block-malicious">
+                                        <span class="count" id="vt-malicious-count">0</span>
+                                        <span>Malicious</span>
+                                    </div>
+                                    <div class="vt-block block-suspicious">
+                                        <span class="count" id="vt-suspicious-count">0</span>
+                                        <span>Suspicious</span>
+                                    </div>
+                                    <div class="vt-block block-harmless">
+                                        <span class="count" id="vt-harmless-count">0</span>
+                                        <span>Clean</span>
+                                    </div>
+                                    <div class="vt-block block-undetected">
+                                        <span class="count" id="vt-undetected-count">0</span>
+                                        <span>Undetected</span>
+                                    </div>
+                                </div>
+                                <div class="vt-source-type" id="vt-simulated-warning">
+                                    <span>⚠️ Running on simulated local intelligence (no VirusTotal API key entered).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lower Grid Section (Threat Map & Deploy Guidance) -->
+            <section class="section-lower-panels" id="lower-panels-section" style="display: none;">
+                <div class="lower-grid">
+                    
+                    <!-- Threat Map -->
+                    <div class="card panel-map">
+                        <h3>Hosting Location Map (IP Geolocation)</h3>
+                        <div id="threat-map"></div>
+                    </div>
+
+                    <!-- Domain Deployment Panel -->
+                    <div class="card panel-deploy">
+                        <h3>Deploying PhishGuard on Your Own Domain</h3>
+                        <p class="description">Follow this setup procedure to run this application on your personal server and map it to a custom domain with an automated SSL certificate.</p>
+                        
+                        <div class="deploy-steps">
+                            <div class="deploy-step">
+                                <div class="step-num">1</div>
+                                <div class="step-text">
+                                    <strong>DNS Configuration</strong>
+                                    <p>Go to your DNS provider (Cloudflare, Namecheap, GoDaddy) and add an <strong>A Record</strong> pointing your subdomain (e.g. <code>scanner.yourdomain.com</code>) to your server's public IP address.</p>
+                                </div>
+                            </div>
+                            <div class="deploy-step">
+                                <div class="step-num">2</div>
+                                <div class="step-text">
+                                    <strong>Run Server as Background Service</strong>
+                                    <p>Deploy the files on your Linux server. Run python in the background or configure a Systemd unit: <br>
+                                    <code>nohup python3 server.py &</code></p>
+                                </div>
+                            </div>
+                            <div class="deploy-step">
+                                <div class="step-num">3</div>
+                                <div class="step-text">
+                                    <strong>Reverse Proxy & SSL (Nginx + Let's Encrypt)</strong>
+                                    <p>Configure Nginx to proxy traffic from port 80 to port 8080. Provision a free Let's Encrypt SSL certificate by executing certbot: <br>
+                                    <code>sudo certbot --nginx -d scanner.yourdomain.com</code></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- API Key Settings Modal -->
+    <div class="modal-backdrop" id="settings-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Settings / Configurations</h3>
+                <button class="btn-close-modal" id="btn-close-settings">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="settings-vt-key">VirusTotal API Key (V3)</label>
+                    <input type="text" id="settings-vt-key" placeholder="Enter your VirusTotal API key..." value="">
+                    <p class="field-hint">If left blank, PhishGuard utilizes a local heuristic intelligence simulation to score domain reputation.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-cancel-settings">Cancel</button>
+                <button class="btn btn-primary" id="btn-save-settings">Save Configurations</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet.js Map script library dependencies -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Core JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

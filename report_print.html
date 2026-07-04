@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PhishGuard Project Report & Viva Reference Guide</title>
+    <style>
+        body {
+            font-family: "Georgia", "Times New Roman", serif;
+            color: #111;
+            line-height: 1.6;
+            margin: 40px;
+            font-size: 11pt;
+        }
+        
+        /* Cover Page Styling */
+        .cover-page {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            page-break-after: always;
+            border: 2px solid #333;
+            padding: 40px;
+            margin-top: 50px;
+        }
+        
+        .cover-title {
+            font-family: "Arial", sans-serif;
+            font-size: 32pt;
+            font-weight: 800;
+            color: #0d1b2a;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .cover-subtitle {
+            font-family: "Arial", sans-serif;
+            font-size: 14pt;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 80px;
+        }
+        
+        .cover-details {
+            margin-top: auto;
+            font-size: 11pt;
+            color: #444;
+            line-height: 1.8;
+        }
+        
+        .cover-details strong {
+            color: #111;
+        }
+
+        /* Section Headings */
+        h1, h2, h3 {
+            font-family: "Arial", sans-serif;
+            color: #0d1b2a;
+            page-break-inside: avoid;
+        }
+        
+        h1 {
+            font-size: 20pt;
+            border-bottom: 2px solid #0d1b2a;
+            padding-bottom: 6px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h2 {
+            font-size: 14pt;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 4px;
+        }
+        
+        h3 {
+            font-size: 11pt;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        /* Page Layout Control */
+        .page-break {
+            page-break-after: always;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10pt;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #aaa;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f2f4f8;
+            font-weight: bold;
+            color: #0d1b2a;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-bottom: 14px;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Code Block formatting */
+        pre {
+            background-color: #f6f8fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 9pt;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+
+        /* Q&A / Alerts Formatting */
+        .qa-block {
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background-color: #f9fbfd;
+            border-left: 4px solid #0d1b2a;
+            page-break-inside: avoid;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .question {
+            font-family: "Arial", sans-serif;
+            font-weight: bold;
+            color: #0d1b2a;
+            margin-bottom: 6px;
+            font-size: 11pt;
+        }
+        
+        .answer {
+            color: #333;
+        }
+
+        .alert-info {
+            padding: 12px 16px;
+            background-color: #eef5fc;
+            border-left: 4px solid #2b80ff;
+            font-size: 10pt;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER PAGE -->
+    <div class="cover-page">
+        <div style="font-size: 40pt; margin-bottom: 20px;">🛡️</div>
+        <div class="cover-title">PHISHGUARD</div>
+        <div class="cover-subtitle">AI-Powered URL Threat Intelligence & Vulnerability Registry</div>
+        
+        <div class="cover-details">
+            A Academic & Technical Documentation Report<br>
+            Focusing on **OSI Layer 1 & 2 Security Analysis, Socket Architectures,<br>
+            and Explainable Threat Heuristics**<br><br>
+            Prepared for: <strong>Academic Presentation & Oral Review (Viva Voce)</strong><br>
+            Author: <strong>Cybersecurity Student</strong><br>
+            Date: <strong>June 2026</strong>
+        </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <h1>Table of Contents</h1>
+    <ol style="font-size: 12pt; line-height: 2.0; margin-top: 30px;">
+        <li>Executive Summary & Project Objectives</li>
+        <li>System Architecture & Directory Map</li>
+        <li>Backend Scanning Logic (WHOIS & SSL Sockets)</li>
+        <li>Explainable AI Phishing Heuristics Engine</li>
+        <li>System Software Integrations & System Calls</li>
+        <li>Production Custom Domain Deployment Guide</li>
+        <li>Oral Review Reference Guide (Viva Q&A)</li>
+        <li>References</li>
+    </ol>
+    <div class="page-break"></div>
+
+    <!-- SECTION 1 -->
+    <h1>1. Executive Summary & Project Objectives</h1>
+    <p>In modern cybersecurity frameworks, credential phishing, look-alike domain registration, and malicious redirects represent the primary attack vectors for corporate breaches. Auditing these domains requires real-time diagnostic checks, including cryptographic verification, ownership inquiries, and logical threat scoring.</p>
+    <p><strong>PhishGuard</strong> is developed to solve this problem by combining deep socket inspections with an explainable heuristics classifier engine. The core goals of this project are:</p>
+    <ul>
+        <li>Provide active, direct scanning capabilities for arbitrary URLs.</li>
+        <li>Avoid dependency locks (such as heavy node package requirements) to guarantee portable, lightweight deployment.</li>
+        <li>Inspect and parse low-level protocols (WHOIS on Port 43 and SSL on Port 443) directly at the transport socket level.</li>
+        <li>Log vulnerability records dynamically and securely on client-controlled storage to protect user privacy.</li>
+    </ul>
+
+    <!-- SECTION 2 -->
+    <h1>2. System Architecture & Directory Map</h1>
+    <p>The codebase is structured under a unified, lightweight full-stack architecture. The static dashboard communicates with the local REST API served at <code>/api/scan</code>. The directory layout is as follows:</p>
+    <pre>
+url-scanner/
+├── server.py       # Python Standard Library HTTP API & Socket Engine
+├── index.html      # Glassmorphic Dark-Mode Dashboard Markup
+├── style.css       # Custom Web UI Stylesheet & Maps Layout
+└── app.js          # Client State Controller & Geolocation Parser
+    </pre>
+    <p>By leveraging standard modules, the backend runs natively on any OS configured with Python 3.11+. The frontend utilizes external JavaScript dependencies only for layout rendering (such as Leaflet.js maps for geolocation visualization).</p>
+
+    <!-- SECTION 3 -->
+    <h1>3. Backend Scanning Logic (WHOIS & SSL Sockets)</h1>
+    <p>The backend scanner performs two direct TCP socket-level queries, bypassing intermediate third-party lookup APIs:</p>
+    
+    <h2>3.1 Direct TCP Port 43 WHOIS Client</h2>
+    <p>Registry listings are fetched directly from root directories. The client socket establishes a TCP connection to IANA first, requests referral logs for the target domain, intercepts the corresponding registrar hostname, and queries that registrar directly. The dates are parsed using pattern matching to calculate domain registration metrics.</p>
+
+    <h2>3.2 Direct Port 443 SSL Handshake Audit</h2>
+    <p>The system establishes a socket wrapped in a TLS verified context. The handshake parses the target's public X.509 certificate to verify:
+    <ul>
+        <li><strong>Issuer CA</strong>: The authority verifying domain identity (e.g. Let's Encrypt, Google Trust Services).</li>
+        <li><strong>Days Remaining</strong>: Days until expiration (flagging domains expiring in under 15 days).</li>
+        <li><strong>Chain Validity</strong>: Flags if the socket fails to complete the TLS chain (indicating self-signed or invalid CA configurations).</li>
+    </ul>
+    </p>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 4 -->
+    <h1>4. Explainable AI Phishing Heuristics Engine</h1>
+    <p>PhishGuard evaluates URL metadata against a weighted threat matrix to compute a combined Risk Score from 0 to 100:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Risk Parameter Checked</th>
+                <th>Heuristic Reason</th>
+                <th>Score Weight</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Raw IP Address Host</strong></td>
+                <td>Domain maps to raw IP structure, bypassing standard DNS name registration records.</td>
+                <td>+45</td>
+            </tr>
+            <tr>
+                <td><strong>Typosquatting Fingerprint</strong></td>
+                <td>Domain closely mimics a reputable brand via substitutions (e.g. <code>netf1ix.com</code>).</td>
+                <td>+35</td>
+            </tr>
+            <tr>
+                <td><strong>Extreme Domain Recency</strong></td>
+                <td>Domain registry logs show creation in the last 30 days (typical of short phishing campaigns).</td>
+                <td>+40</td>
+            </tr>
+            <tr>
+                <td><strong>Low-Reputation TLD</strong></td>
+                <td>Host domain ends in a suspicious top-level suffix (e.g. <code>.xyz</code>, <code>.club</code>, <code>.zip</code>).</td>
+                <td>+22</td>
+            </tr>
+            <tr>
+                <td><strong>Sensitive Keywords</strong></td>
+                <td>Domain/Path contains urgency keywords (e.g. <code>verify</code>, <code>billing</code>, <code>login</code>).</td>
+                <td>+18 per keyword</td>
+            </tr>
+            <tr>
+                <td><strong>No Valid SSL Handshake</strong></td>
+                <td>Connection runs over plaintext HTTP or certificate validation fails.</td>
+                <td>+25</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SECTION 5 -->
+    <h1>5. System Software Integrations & System Calls</h1>
+    <p>PhishGuard relies on the host's Operating System software layers to conduct checks:</p>
+    <ul>
+        <li><strong>Winsock / POSIX Socket API</strong>: Sockets are established by instructing the OS kernel to initiate TCP connections. The system software manages all flow controls, dropped packets, and window sizes.</li>
+        <li><strong>DNS Resolver Library</strong>: Calls the OS resolver library (like <code>getaddrinfo</code>) which coordinates checking the local cache, reading native hosts files, and querying configured DNS servers.</li>
+        <li><strong>OpenSSL / Schannel</strong>: Cryptographic checks bind directly to OS-level compiled libraries to inspect certificate validity.</li>
+        <li><strong>Linux Systemd</strong>: Serves as the system-level process manager ensuring the application runs as a background service and automatically recovers from crashes.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 6 -->
+    <h1>6. Production Custom Domain Deployment Guide</h1>
+    <p>To run PhishGuard on a custom domain, execute the following configuration steps on a Linux VPS:</p>
+    
+    <h2>Step 1: DNS Setup</h2>
+    <p>Add an <strong>A Record</strong> on your DNS provider (e.g., Cloudflare) pointing your subdomain (e.g., <code>scanner.yourdomain.com</code>) to your server's public IP address.</p>
+    
+    <h2>Step 2: Service Unit Config</h2>
+    <p>Copy the project files to <code>/var/www/phishguard/</code> and configure a systemd daemon service file at <code>/etc/systemd/system/phishguard.service</code>:</p>
+    <pre>
+[Unit]
+Description=PhishGuard URL Intelligence Server
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/phishguard
+ExecStart=/usr/bin/python3 server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+    </pre>
+    <p>Run: <code>sudo systemctl enable phishguard --now</code> to start the background service.</p>
+
+    <h2>Step 3: Nginx Reverse Proxy Config</h2>
+    <p>Create Nginx server blocks at <code>/etc/nginx/sites-available/phishguard</code>:</p>
+    <pre>
+server {
+    listen 80;
+    server_name scanner.yourdomain.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+    </pre>
+    <p>Enable by linking: <code>sudo ln -s /etc/nginx/sites-available/phishguard /etc/nginx/sites-enabled/</code> and reload Nginx.</p>
+
+    <h2>Step 4: Automate HTTPS/SSL Certificate</h2>
+    <p>Provision the SSL certificate using Let's Encrypt Certbot: <br>
+    <code>sudo certbot --nginx -d scanner.yourdomain.com</code></p>
+    <div class="alert-info">Certbot will automatically install cron tasks to handle SSL certificate renewals in the background.</div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 7 -->
+    <h1>7. Oral Review Reference Guide (Viva Q&A)</h1>
+    <p>Prepare for the presentations with these core viva questions and answers:</p>
+
+    <div class="qa-block">
+        <div class="question">Q1: How does your WHOIS engine fetch registrar details directly over raw TCP without using external CLI tools?</div>
+        <div class="answer">The backend establishes a TCP connection on port 43 to <code>whois.iana.org</code>. It requests routing information for the target, parses out the <code>refer:</code> registrar server, and establishes a secondary TCP connection directly to that registrar to extract created and expiry dates.</div>
+    </div>
+
+    <div class="qa-block">
+        <div class="question">Q2: Why does domain recency (extracted from WHOIS) trigger such a heavy penalty (+40) in your phishing scorer?</div>
+        <div class="answer">Attackers frequently spin up short-lived domain infrastructures for targeted phishing campaigns and discard them to avoid domain reputation lists. A domain registered in the last 30 days correlates highly with threat indicators, justifying a high risk penalty.</div>
+    </div>
+
+    <div class="qa-block">
+        <div class="question">Q3: How does the server differentiate between a valid CA validation error and a connection timeout?</div>
+        <div class="answer">It uses Python's standard <code>ssl</code> exceptions. Catching <code>ssl.SSLCertVerificationError</code> indicates that a server is active on port 443 but holds an untrusted certificate chain. Catching a general socket timeout or connection refused exception indicates that port 443 is blocked or closed.</div>
+    </div>
+
+    <div class="qa-block">
+        <div class="question">Q4: What is the difference between a verified SSL context and an unverified context in Python, and how does your app use both?</div>
+        <div class="answer">A verified context validates certificates against local OS trust stores. An unverified context skips validation to read binary certificate bytes anyway. PhishGuard attempts a verified connection first, falling back to an unverified connection if validation fails to retrieve the certificate issuer and subject metadata rather than leaving the audit blank.</div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <h1>8. References</h1>
+    <ul>
+        <li><strong>RFC 3912</strong>: WHOIS Query Protocol Specification.</li>
+        <li><strong>RFC 8446</strong>: Transport Layer Security (TLS) Protocol v1.3.</li>
+        <li><strong>Python Sockets API Documentation</strong>: Python Software Foundation.</li>
+        <li><strong>MITRE ATT&CK Framework</strong>: Acquire Infrastructure: Domains (T1583.001).</li>
+    </ul>
+
+</body>
+</html>
